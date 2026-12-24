@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Projects" };
 export default function Projects() {
   return (
     <>
-      <PageHero kicker="Portfolio" title="Client websites" text="Filter by industry and open any project to see more." shape={2} />
+      <PageHero kicker="Portfolio" title="Client websites" text="Filter by industry and open any project to see more." art="projects" />
       <ProjectFilter />
       <CTA />
     </>

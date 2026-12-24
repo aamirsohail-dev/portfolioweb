@@ -4,7 +4,7 @@ import { Cubes } from "./fx";
 import Scroll3D, { HeroDrift } from "./Scroll3D";
 import { column } from "@/lib/column";
 import { Reveal, Section3D, Tilt } from "./motion";
-import { Shape3D } from "./Lazy3D";
+import PageArt, { type ArtKind } from "./PageArt";
 import { lab, process, projects, services, stats } from "@/lib/data";
 import { Counter } from "./motion";
 
@@ -18,7 +18,7 @@ export function Heading({ kicker, title, text }: { kicker: string; title: string
   );
 }
 
-export function PageHero({ kicker, title, text, shape }: { kicker: string; title: string; text: string; shape: number }) {
+export function PageHero({ kicker, title, text, art }: { kicker: string; title: string; text: string; art: ArtKind }) {
   return (
     <HeroDrift
       text={
@@ -28,7 +28,7 @@ export function PageHero({ kicker, title, text, shape }: { kicker: string; title
           <p className="lead">{text}</p>
         </Reveal>
       }
-      art={<Shape3D kind={shape} />}
+      art={<PageArt kind={art} />}
     />
   );
 }

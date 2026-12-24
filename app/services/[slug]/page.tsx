@@ -19,7 +19,7 @@ export default async function Service({ params }: Props) {
   const s = services[i];
   return (
     <>
-      <PageHero kicker="Service" title={s.title} text={s.text} shape={i} />
+      <PageHero kicker="Service" title={s.title} text={s.text} art={s.slug === "web-apps" || s.slug === "ai" ? s.slug : "layers"} />
       <section className="wrap">
         <h2>What you get</h2>
         <div className="grid points">

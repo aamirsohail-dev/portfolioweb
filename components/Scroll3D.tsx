@@ -45,9 +45,9 @@ export function HeroDrift({ text, art }: { text: ReactNode; art: ReactNode }) {
   const y = useTransform(scrollYProgress, [0, 1], [0, 90]);
   const rotateX = useTransform(scrollYProgress, [0, 1], [0, 28]);
   const fade = useTransform(scrollYProgress, [0.2, 0.9], [1, 0]);
-  const artY = useTransform(scrollYProgress, [0, 1], [0, 200]);
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.35]);
-  const spin = useTransform(scrollYProgress, [0, 1], [0, 40]);
+  const artY = useTransform(scrollYProgress, [0, 1], [0, 130]);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+  const spin = useTransform(scrollYProgress, [0, 1], [0, 0]);
   return (
     <section ref={ref} className="wrap page-hero">
       <motion.div style={still ? undefined : { y, rotateX, opacity: fade, transformPerspective: 900 }}>{text}</motion.div>

@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "About" };
 export default function About() {
   return (
     <>
-      <PageHero kicker="About me" title="Developer with a designer’s eye" text={profile.about} shape={1} />
+      <PageHero kicker="About me" title="Developer with a designer’s eye" text={profile.about} art="about" />
       <Stats />
       <section className="wrap">
         <Scroll3D effect="stand">

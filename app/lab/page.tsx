@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Lab" };
 export default function Lab() {
   return (
     <>
-      <PageHero kicker="Lab" title="Products and tools" text="Platforms, AI tools and utilities beyond client websites." shape={3} />
+      <PageHero kicker="Lab" title="Products and tools" text="Platforms, AI tools and utilities beyond client websites." art="lab" />
       <section className="wrap"><LabShowcase /></section>
       <CTA />
     </>

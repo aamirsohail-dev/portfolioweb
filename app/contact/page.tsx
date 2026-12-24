@@ -17,7 +17,7 @@ const items = [
 export default function Contact() {
   return (
     <>
-      <PageHero kicker="Contact" title="Let's talk about your project" text="Have a project in mind? Send me a message." shape={2} />
+      <PageHero kicker="Contact" title="Let's talk about your project" text="Have a project in mind? Send me a message." art="contact" />
       <section className="wrap split top">
         <div className="contacts">
           {items.map(([label, value, href], i) => (

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import Nav from "@/components/Nav";
 import { CursorGlow } from "@/components/HeroExtras";
 import Smooth from "@/components/Smooth";
@@ -9,8 +9,8 @@ import { MotionRoot } from "@/components/motion";
 import { profile, socials } from "@/lib/data";
 import "./globals.css";
 
-const body = Inter({ subsets: ["latin"], variable: "--font-body" });
-const head = Space_Grotesk({ subsets: ["latin"], variable: "--font-head" });
+const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-body" });
+const head = Outfit({ subsets: ["latin"], variable: "--font-head" });
 
 export const metadata: Metadata = {
   title: { default: "Aamir Sohail — Full-Stack Web Developer", template: "%s — Aamir Sohail" },

@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Services" };
 export default function Services() {
   return (
     <>
-      <PageHero kicker="Services" title="Design, development and performance" text="Custom, responsive websites and web apps, from the first sketch to launch." shape={0} />
+      <PageHero kicker="Services" title="Design, development and performance" text="Custom, responsive websites and web apps, from the first sketch to launch." art="layers" />
       <section className="wrap"><ServiceGrid /></section>
       <Process />
       <section className="wrap narrow">
