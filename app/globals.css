@@ -238,7 +238,7 @@ h2 { font-size: clamp(1.8rem, 3.6vw, 2.8rem); font-weight: 700; letter-spacing: 
 .product { position: relative; isolation: isolate; --glow: #6d5cff; } .product.t1 { --glow: #e0468a; } .product.t2 { --glow: #0ea5a0; } .product.t3 { --glow: #f0833a; }
 .product::before { content: ""; position: absolute; z-index: -1; width: 60%; aspect-ratio: 1; top: 50%; left: 2%; translate: 0 -50%; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--glow) 38%, transparent), transparent 68%); animation: pulse 6s ease-in-out infinite alternate; }
 .product.flip::before { left: auto; right: 2%; } @keyframes pulse { to { scale: 1.25; } }
-.bigword { position: absolute; z-index: -1; left: 0; right: 0; top: -3.2rem; text-align: center; white-space: nowrap; pointer-events: none; font: 700 clamp(3.5rem, 10vw, 9rem)/1 var(--font-head), sans-serif; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--glow) 45%, transparent); }
+.bigword { position: absolute; z-index: -1; left: 0; right: 0; top: -3.2rem; text-align: center; white-space: nowrap; pointer-events: none; font: 700 clamp(2.4rem, 7vw, 6rem)/1 var(--font-head), sans-serif; color: transparent; -webkit-text-stroke: 1px color-mix(in srgb, var(--glow) 45%, transparent); }
 .window:hover { box-shadow: 0 40px 90px color-mix(in srgb, var(--glow) 45%, transparent); transition: box-shadow .4s; }
 .screenwrap { position: relative; overflow: hidden; border-radius: 0 0 16px 16px; }
 .screenwrap img, .screenwrap .blank { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; transition: scale .8s; } .window:hover .screenwrap img { scale: 1.06; }
@@ -354,3 +354,26 @@ section.wrap > div > .s3d > .portrait { max-width: 860px; margin-inline: auto; }
   .globe { --r: 128px; } .iso { scale: .78; top: 54%; } .mail { scale: .82; } .pa-scene .art { height: 320px; scale: .82; }
 }
 @media (prefers-reduced-motion: reduce) { .pa * { animation: none !important; } }
+
+/* product screenshots are always shown whole */
+.screenwrap img { height: auto; aspect-ratio: auto; object-fit: contain; }
+.window:hover .screenwrap img { scale: 1; }
+.pa-deck img { height: auto; aspect-ratio: auto; object-fit: contain; }
+.pa-deck figcaption { display: none; }
+
+/* project pictures are always shown whole */
+.shot { aspect-ratio: 15 / 7; }
+.shot img { object-fit: contain; } .project:hover .shot img { transform: none; }
+
+/* clickable product pictures */
+a.screenwrap { display: block; } a.screenwrap[href] { cursor: pointer; }
+.open { position: absolute; right: 12px; bottom: 12px; padding: .45rem 1rem; border-radius: 99px; font-size: .85rem; font-weight: 700; color: #fff; background: #0b1020e6; opacity: 0; translate: 0 8px; transition: .3s; pointer-events: none; }
+a.screenwrap:hover .open, a.screenwrap:focus-visible .open { opacity: 1; translate: 0; }
+
+/* logo */
+.logo { line-height: 1; } .logo .brand { display: inline-flex; align-items: center; gap: .6rem; color: var(--text); }
+.logo .brand img { display: block; border-radius: 10px; box-shadow: 0 6px 18px rgba(109,63,224,.35); transition: transform .5s; } .logo:hover .brand img { transform: rotateY(360deg); }
+.logo .brand > span { display: grid; gap: 3px; text-align: left; color: var(--text); }
+.logo .brand b { font: 700 1.05rem/1 var(--font-head), sans-serif; white-space: nowrap; }
+.logo .brand small { font: 600 .62rem/1 var(--font-body), sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
+.nav { padding-left: .8rem; } footer .logo { display: inline-block; margin-bottom: .6rem; }

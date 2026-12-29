@@ -9,16 +9,17 @@ import { projects } from "@/lib/data";
 import { useTheme } from "./useTheme";
 
 const R = 4.2;
+const ring = projects.slice(0, 12);
 
 function Ring({ still }: { still: boolean }) {
   const router = useRouter();
   const group = useRef<THREE.Group>(null);
-  const textures = useTexture(projects.map((p) => p.image));
+  const textures = useTexture(ring.map((p) => p.image));
   const [hover, setHover] = useState(-1);
   const drag = useRef({ on: false, x: 0, speed: 0, moved: 0 });
   const width = useThree((s) => s.viewport.width);
   const gl = useThree((s) => s.gl);
-  const step = (Math.PI * 2) / projects.length;
+  const step = (Math.PI * 2) / ring.length;
 
   useFrame((_, d) => {
     const g = group.current;

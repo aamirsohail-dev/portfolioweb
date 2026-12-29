@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import Nav from "@/components/Nav";
+import Logo from "@/components/Logo";
 import { CursorGlow } from "@/components/HeroExtras";
 import Smooth from "@/components/Smooth";
 import "lenis/dist/lenis.css";
@@ -31,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <CursorGlow />
           <main>{children}</main>
           <footer className="wrap">
-            <div><Link href="/" className="logo">Aamir<span>.</span></Link><p>{profile.role} · {profile.location}</p></div>
+            <div><Link href="/" className="logo"><Logo /></Link><p>{profile.role} · {profile.location}</p></div>
             <div className="links">
               <a href={`mailto:${profile.email}`}>Email</a>
               {socials.map((s) => <a key={s.label} href={s.url} target="_blank" rel="noreferrer">{s.label}</a>)}

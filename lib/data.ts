@@ -11,7 +11,7 @@ export const profile = {
 };
 
 export const socials = [
-  { label: "GitHub", url: "https://github.com/learningtechcoding" },
+  { label: "GitHub", url: "https://github.com/aamirsohail-dev" },
   { label: "YouTube", url: "https://www.youtube.com/@CodeStudioByAamir" },
   { label: "Facebook", url: "https://www.facebook.com/profile.php?id=100014497779747" },
 ];
@@ -20,7 +20,7 @@ export const stats = [
   { value: 3, suffix: "+", label: "Years of experience" },
   { value: 100, suffix: "+", label: "Satisfied clients" },
   { value: 150, suffix: "+", label: "Finished projects" },
-  { value: 2, suffix: "", label: "Awards" },
+  { value: 3, suffix: "", label: "Awards" },
 ];
 
 export const tech = ["Next.js", "React", "TypeScript", "Laravel", "Python", "Django", "FastAPI", "Electron", "Tailwind CSS", "Docker", "Redis", "OpenAI"];
@@ -69,6 +69,11 @@ const client = (slug: string, name: string, category: string, n: number, url: st
   ({ slug, name, category, image: `/work/p-${n}.webp`, url, summary });
 
 export const projects = [
+  client("potolo", "Potolo", "E-commerce", 13, "https://potolo.com/", "One account for food, groceries, shopping and rides, with ordering from restaurants and local stores."),
+  client("xoblack", "XOBLACK", "E-commerce", 14, "https://xoblack.com/", "Social marketplace for Black-owned businesses, events, creators, products and community."),
+  client("eeb-cleaning", "EEB Cleaning Services", "Business", 15, "https://eebcleaningservices.com/", "Booking website for residential and commercial cleaning services in New York."),
+  client("quickworx", "QuickworX", "SaaS", 16, "https://quickworx.io/", "All-in-one HR platform for management, organisation and payroll, with time, leave and shift tracking."),
+  client("rankmetrics", "Rankmetrics", "Business", 17, "https://rankmetrics.ai/", "Website for Rank Metrics, a digital marketing and SEO brand."),
   client("smartshifts", "SmartShifts", "Business", 1, "https://smartshifts.co.uk/", "Website for an on-demand temp staffing platform serving employers, agencies and freelancers."),
   client("seyyah-mobile", "Seyyah Mobile", "Travel", 6, "https://seyyahmobile.com/", "Travel eSIM website where visitors pick a country and data plan."),
   client("abbeds-north", "Abbeds North", "E-commerce", 5, "https://abbedsnorth.com/", "Online store for beds with product browsing, search and cart."),
@@ -84,15 +89,15 @@ export const projects = [
 ];
 
 // Products and tools. Set show: false to hide one from the site.
-export type LabItem = { show: boolean; name: string; kind: string; text: string; tags: string[]; image?: string; url?: string };
+export type LabItem = { show: boolean; name: string; kind: string; text: string; tags: string[]; image?: string; code?: string; url?: string };
 export const lab: LabItem[] = [
   { show: true, name: "QuickworX", image: "/lab/quickworx.webp", url: "https://quickworx.io/", kind: "HR platform", text: "One platform for hiring, people, time, pay and work, with a desktop task app.", tags: ["Laravel", "Next.js", "Electron"] },
   { show: true, name: "Rankmetrics", image: "/lab/rankmetrics.webp", url: "https://rankmetrics.ai/", kind: "SEO tool", text: "A web tool for auditing content and search performance.", tags: ["Next.js", "Django", "Celery"] },
-  { show: true, name: "Background Studio", kind: "Image tool", text: "A web app for removing image backgrounds.", tags: ["Laravel", "Docker", "Alpine.js"] },
-  { show: true, name: "QR Code Generator", image: "/lab/qr.webp", kind: "Web utility", text: "A free in-browser QR code generator website.", tags: ["HTML", "JavaScript"] },
-  { show: true, name: "LocalAI Video Studio", kind: "AI video", text: "Turns a prompt into scenes, voiceover and subtitled video on your own PC.", tags: ["FastAPI", "React", "Local AI"] },
-  { show: true, name: "Shorts Studio", kind: "Automation", text: "Turns long videos into captioned vertical shorts with metadata.", tags: ["Python", "Whisper", "Flask"] },
-  { show: true, name: "Prompt to Video", kind: "AI pipeline", text: "Refines a prompt with a local language model and turns it into video.", tags: ["Next.js", "FastAPI", "Ollama"] },
-  { show: true, name: "AI Vibe Coding Assistant", kind: "Agent skill", text: "A reusable skill for structured AI-assisted software development.", tags: ["AI agents"] },
-  { show: true, name: "Scroll Animation Snippets", kind: "WordPress", text: "Drop-in scroll animations for WordPress themes.", tags: ["WordPress", "CSS"] },
+  { show: true, name: "Background Studio", code: "https://github.com/aamirsohail-dev/BgRemovalPython", image: "/lab/bgstudio.webp", kind: "Image tool", text: "A web app for removing image backgrounds.", tags: ["Laravel", "Docker", "Alpine.js"] },
+  { show: true, name: "QR Code Generator", code: "https://github.com/aamirsohail-dev/QrCode", image: "/lab/qr.webp", kind: "Web utility", text: "A free in-browser QR code generator website.", tags: ["HTML", "JavaScript"] },
+  { show: true, name: "LocalAI Video Studio", code: "https://github.com/aamirsohail-dev/AIAuto-Video-Genration", image: "/lab/localai.webp", kind: "AI video", text: "Turns a prompt into scenes, voiceover and subtitled video on your own PC.", tags: ["FastAPI", "React", "Local AI"] },
+  { show: true, name: "Shorts Studio", image: "/lab/shorts.webp", kind: "Automation", text: "Turns long videos into captioned vertical shorts with metadata.", tags: ["Python", "Whisper", "Flask"] },
+  { show: true, name: "Prompt to Video", image: "/lab/prompt.webp", kind: "AI pipeline", text: "Refines a prompt with a local language model and turns it into video.", tags: ["Next.js", "FastAPI", "Ollama"] },
+  { show: true, name: "AI Vibe Coding Assistant", code: "https://github.com/aamirsohail-dev/ai-vibe-coding-assistant", image: "/lab/vibe.webp", kind: "Agent skill", text: "A reusable skill for structured AI-assisted software development.", tags: ["AI agents"] },
+  { show: true, name: "Scroll Animation Snippets", code: "https://github.com/aamirsohail-dev/wordpressScrollAnimationSnippets", image: "/lab/scroll.webp", kind: "WordPress", text: "Drop-in scroll animations for WordPress themes.", tags: ["WordPress", "CSS"] },
 ];

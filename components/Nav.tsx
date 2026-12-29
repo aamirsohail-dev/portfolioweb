@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Logo from "./Logo";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { motion, useScroll } from "motion/react";
@@ -15,7 +16,7 @@ export default function Nav() {
   return (
     <header className="nav">
       <motion.div className="progress" style={{ scaleX: scrollYProgress }} />
-      <Link href="/" className="logo" onClick={() => setOpen(false)}>Aamir<span>.</span></Link>
+      <Link href="/" className="logo" onClick={() => setOpen(false)} aria-label="Aamir Sohail, home"><Logo /></Link>
       <nav className={open ? "open" : ""}>
         {links.map(([href, label]) => {
           const on = href === "/" ? path === "/" : path.startsWith(href);

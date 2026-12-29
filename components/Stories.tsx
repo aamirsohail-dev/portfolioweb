@@ -123,9 +123,9 @@ export const PhoneStory = () => <Stage height="480vh" className="phone-stage">{(
 
 /* ---------- 2. A laptop that opens, then the website pulls apart into layers ---------- */
 const layers = [
-  { label: "Design", image: 0 },
-  { label: "Front-end", image: 2 },
-  { label: "Back-end", image: 4 },
+  { label: "Design", image: projects[0].image },
+  { label: "Front-end", image: projects[2].image },
+  { label: "Back-end", image: "/lab/quickworx.webp" },
 ];
 
 function Layer({ i, explode, label, image }: { i: number; explode: MotionValue<number>; label: string; image: string }) {
@@ -154,7 +154,7 @@ function LaptopScene({ p }: { p: MotionValue<number> }) {
       <motion.div className="laptop" style={{ rotateY: turn, rotateX: tilt, scale, opacity }}>
         <motion.div className="lid" style={{ rotateX: lid }}>
           <img src={projects[1].image} alt="" loading="lazy" />
-          {layers.map((l, i) => <Layer key={l.label} i={i} explode={explode} label={l.label} image={projects[l.image].image} />)}
+          {layers.map((l, i) => <Layer key={l.label} i={i} explode={explode} label={l.label} image={l.image} />)}
         </motion.div>
         <div className="base"><i /></div>
       </motion.div>

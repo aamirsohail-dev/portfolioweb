@@ -79,35 +79,29 @@ function Product({ item, i }: { item: LabItem; i: number }) {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const p = useSpring(scrollYProgress, { stiffness: 120, damping: 28 });
   const side = i % 2 ? -1 : 1;
-  const rotateY = useTransform(p, [0, 0.4, 0.65, 1], [side * 55, side * 11, side * 6, -side * 25]);
-  const rotateX = useTransform(p, [0, 0.4, 1], [28, 3, -14]);
-  const x = useTransform(p, [0, 0.4], [-side * 160, 0]);
-  const scale = useTransform(p, [0, 0.4, 0.75, 1], [0.7, 1, 1, 0.9]);
-  const chipY = useTransform(p, [0, 1], [90, -90]);
-  const tagY = useTransform(p, [0, 1], [-70, 70]);
-  const wordX = useTransform(p, [0, 1], [`${side * 25}%`, `${-side * 25}%`]);
+  const rotateY = useTransform(p, [0, 0.4, 0.65, 1], [side * 22, 0, 0, -side * 10]);
+  const rotateX = useTransform(p, [0, 0.4, 1], [14, 0, -6]);
+  const scale = useTransform(p, [0, 0.4, 0.75, 1], [0.86, 0.96, 0.96, 0.92]);
+  const wordX = useTransform(p, [0, 1], [`${side * 6}%`, `${-side * 6}%`]);
   const shine = useTransform(p, [0.25, 0.7], ["-140%", "240%"]);
-  const open = useTransform(p, [0.12, 0.42], ["inset(50% 0 50% 0)", "inset(0% 0 0% 0)"]);
+  const link = item.url ?? item.code;
   return (
     <article ref={ref} className={`product t${i % 4} ${i % 2 ? "flip" : ""}`}>
       <motion.b className="bigword" aria-hidden="true" style={still ? undefined : { x: wordX }}>{item.name}</motion.b>
-      <motion.div className="window" style={still ? undefined : { rotateY, rotateX, x, scale, transformPerspective: 1300 }}>
+      <motion.div className="window" style={still ? undefined : { rotateY, rotateX, scale, transformPerspective: 1300 }}>
         <div className="bar"><i /><i /><i /></div>
-        <motion.div className="screenwrap" style={still ? undefined : { clipPath: open }}>
+        <a className="screenwrap" href={link} target="_blank" rel="noreferrer" aria-label={`Open ${item.name}`}>
           {item.image ? <img src={item.image} alt={`${item.name} screenshot`} loading="lazy" /> : <div className={`blank c${i % 4}`}>{item.name}</div>}
           {!still && <motion.i className="shine" style={{ x: shine }} />}
-        </motion.div>
-        {item.tags.slice(0, 2).map((t, n) => (
-          <motion.span key={t} aria-hidden="true" className={`orbit o${n}`} style={still ? undefined : { y: n ? chipY : tagY, z: 60 + n * 50 }}>{t}</motion.span>
-        ))}
-        <motion.span className="float" style={still ? undefined : { y: chipY, z: 80 }}>{item.kind}</motion.span>
+          {link && <span className="open">{item.url ? "Visit live site ↗" : "View code ↗"}</span>}
+        </a>
       </motion.div>
       <Reveal from={i % 2 ? "left" : "right"}>
         <p className="kicker">{item.kind}</p>
         <h3>{item.name}</h3>
         <p className="about-item">{item.text}</p>
         <ul className="chips">{item.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-        {item.url && <a className="btn primary" href={item.url} target="_blank" rel="noreferrer">Visit live site ↗</a>}
+        {link && <a className="btn primary" href={link} target="_blank" rel="noreferrer">{item.url ? "Visit live site ↗" : "View code on GitHub ↗"}</a>}
       </Reveal>
     </article>
   );
