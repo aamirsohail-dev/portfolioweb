@@ -89,15 +89,15 @@ export const projects = [
 ];
 
 // Products and tools. Set show: false to hide one from the site.
-export type LabItem = { show: boolean; name: string; kind: string; text: string; tags: string[]; image?: string; code?: string; url?: string };
+export type LabItem = { show: boolean; name: string; kind: string; text: string; tags: string[]; image?: string; code?: string; demo?: string; url?: string };
 export const lab: LabItem[] = [
   { show: true, name: "QuickworX", image: "/lab/quickworx.webp", url: "https://quickworx.io/", kind: "HR platform", text: "One platform for hiring, people, time, pay and work, with a desktop task app.", tags: ["Laravel", "Next.js", "Electron"] },
   { show: true, name: "Rankmetrics", image: "/lab/rankmetrics.webp", url: "https://rankmetrics.ai/", kind: "SEO tool", text: "A web tool for auditing content and search performance.", tags: ["Next.js", "Django", "Celery"] },
-  { show: true, name: "Background Studio", code: "https://github.com/aamirsohail-dev/BgRemovalPython", image: "/lab/bgstudio.webp", kind: "Image tool", text: "A web app for removing image backgrounds.", tags: ["Laravel", "Docker", "Alpine.js"] },
+  { show: true, name: "Background Studio", demo: "/demo/background-studio", code: "https://github.com/aamirsohail-dev/BgRemovalPython", image: "/lab/bgstudio.webp", kind: "Image tool", text: "A web app for removing image backgrounds.", tags: ["Laravel", "Docker", "Alpine.js"] },
   { show: true, name: "QR Code Generator", url: "https://aamirsohail-dev.github.io/QrCode/", code: "https://github.com/aamirsohail-dev/QrCode", image: "/lab/qr.webp", kind: "Web utility", text: "A free in-browser QR code generator website.", tags: ["HTML", "JavaScript"] },
-  { show: true, name: "LocalAI Video Studio", code: "https://github.com/aamirsohail-dev/AIAuto-Video-Genration", image: "/lab/localai.webp", kind: "AI video", text: "Turns a prompt into scenes, voiceover and subtitled video on your own PC.", tags: ["FastAPI", "React", "Local AI"] },
-  { show: true, name: "Shorts Studio", image: "/lab/shorts.webp", kind: "Automation", text: "Turns long videos into captioned vertical shorts with metadata.", tags: ["Python", "Whisper", "Flask"] },
-  { show: true, name: "Prompt to Video", image: "/lab/prompt.webp", kind: "AI pipeline", text: "Refines a prompt with a local language model and turns it into video.", tags: ["Next.js", "FastAPI", "Ollama"] },
-  { show: true, name: "AI Vibe Coding Assistant", code: "https://github.com/aamirsohail-dev/ai-vibe-coding-assistant", image: "/lab/vibe.webp", kind: "Agent skill", text: "A reusable skill for structured AI-assisted software development.", tags: ["AI agents"] },
+  { show: true, name: "LocalAI Video Studio", demo: "/demo/localai-video-studio", code: "https://github.com/aamirsohail-dev/AIAuto-Video-Genration", image: "/lab/localai.webp", kind: "AI video", text: "Turns a prompt into scenes, voiceover and subtitled video on your own PC.", tags: ["FastAPI", "React", "Local AI"] },
+  { show: true, name: "Shorts Studio", demo: "/demo/shorts-studio", image: "/lab/shorts.webp", kind: "Automation", text: "Turns long videos into captioned vertical shorts with metadata.", tags: ["Python", "Whisper", "Flask"] },
+  { show: true, name: "Prompt to Video", demo: "/demo/prompt-to-video", image: "/lab/prompt.webp", kind: "AI pipeline", text: "Refines a prompt with a local language model and turns it into video.", tags: ["Next.js", "FastAPI", "Ollama"] },
+  { show: true, name: "AI Vibe Coding Assistant", demo: "/demo/ai-vibe-coding-assistant", code: "https://github.com/aamirsohail-dev/ai-vibe-coding-assistant", image: "/lab/vibe.webp", kind: "Agent skill", text: "A reusable skill for structured AI-assisted software development.", tags: ["AI agents"] },
   { show: true, name: "Scroll Animation Snippets", url: "https://aamirsohail-dev.github.io/wordpressScrollAnimationSnippets/", code: "https://github.com/aamirsohail-dev/wordpressScrollAnimationSnippets", image: "/lab/scroll.webp", kind: "WordPress", text: "Drop-in scroll animations for WordPress themes.", tags: ["WordPress", "CSS"] },
 ];

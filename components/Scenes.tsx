@@ -84,16 +84,18 @@ function Product({ item, i }: { item: LabItem; i: number }) {
   const scale = useTransform(p, [0, 0.4, 0.75, 1], [0.86, 0.96, 0.96, 0.92]);
   const wordX = useTransform(p, [0, 1], [`${side * 6}%`, `${-side * 6}%`]);
   const shine = useTransform(p, [0.25, 0.7], ["-140%", "240%"]);
-  const link = item.url ?? item.code;
+  const link = item.url ?? item.demo ?? item.code;
+  const action = item.url ? "Visit live site ↗" : item.demo ? "Try the demo →" : "View code ↗";
+  const tab = link?.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" };
   return (
     <article ref={ref} className={`product t${i % 4} ${i % 2 ? "flip" : ""}`}>
       <motion.b className="bigword" aria-hidden="true" style={still ? undefined : { x: wordX }}>{item.name}</motion.b>
       <motion.div className="window" style={still ? undefined : { rotateY, rotateX, scale, transformPerspective: 1300 }}>
         <div className="bar"><i /><i /><i /></div>
-        <a className="screenwrap" href={link} target="_blank" rel="noreferrer" aria-label={`Open ${item.name}`}>
+        <a className="screenwrap" href={link} {...tab} aria-label={`Open ${item.name}`}>
           {item.image ? <img src={item.image} alt={`${item.name} screenshot`} loading="lazy" /> : <div className={`blank c${i % 4}`}>{item.name}</div>}
           {!still && <motion.i className="shine" style={{ x: shine }} />}
-          {link && <span className="open">{item.url ? "Visit live site ↗" : "View code ↗"}</span>}
+          {link && <span className="open">{action}</span>}
         </a>
       </motion.div>
       <Reveal from={i % 2 ? "left" : "right"}>
@@ -101,7 +103,8 @@ function Product({ item, i }: { item: LabItem; i: number }) {
         <h3>{item.name}</h3>
         <p className="about-item">{item.text}</p>
         <ul className="chips">{item.tags.map((t) => <li key={t}>{t}</li>)}</ul>
-        {link && <a className="btn primary" href={link} target="_blank" rel="noreferrer">{item.url ? "Visit live site ↗" : "View code on GitHub ↗"}</a>}
+        {link && <a className="btn primary" href={link} {...tab}>{action}</a>}
+        {item.code && link !== item.code && <a className="btn dm-code" href={item.code} target="_blank" rel="noreferrer">Code ↗</a>}
       </Reveal>
     </article>
   );
