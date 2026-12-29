@@ -377,3 +377,64 @@ a.screenwrap:hover .open, a.screenwrap:focus-visible .open { opacity: 1; transla
 .logo .brand b { font: 700 1.05rem/1 var(--font-head), sans-serif; white-space: nowrap; }
 .logo .brand small { font: 600 .62rem/1 var(--font-body), sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); }
 .nav { padding-left: .8rem; } footer .logo { display: inline-block; margin-bottom: .6rem; }
+
+/* home banner polish */
+.hero { isolation: isolate; }
+.hb-pill { display: inline-flex; align-items: center; gap: .55rem; border: 1px solid color-mix(in srgb, var(--a) 35%, transparent); box-shadow: var(--shadow); }
+.hb-pill i { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg, var(--b), var(--c)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--a) 18%, transparent); }
+.hero h1 { letter-spacing: -.035em; }
+.hero .btn { transition: translate .25s, box-shadow .25s; } .hero .btn:hover { translate: 0 -3px; box-shadow: 0 16px 34px color-mix(in srgb, var(--a) 35%, transparent); }
+.hb-arrow { display: inline-block; margin-left: .35rem; transition: translate .25s; } .hero .btn:hover .hb-arrow { translate: 5px 0; }
+.hb-proof { list-style: none; display: flex; justify-content: center; margin: 1.5rem 0 0; padding: 0; }
+.hb-proof li { display: flex; align-items: baseline; gap: .45rem; padding: 0 1.4rem; } .hb-proof li + li { border-left: 1px solid var(--line); }
+.hb-proof b { font: 700 1.5rem var(--font-head), sans-serif; } .hb-proof span { color: var(--muted); font-size: .88rem; }
+.hb-glow { position: absolute; z-index: -1; left: 50%; top: 6%; width: min(900px, 90vw); height: 420px; translate: -50% 0; border-radius: 50%; pointer-events: none; filter: blur(70px); opacity: .5; background: radial-gradient(circle at 30% 50%, color-mix(in srgb, var(--a) 45%, transparent), transparent 60%), radial-gradient(circle at 70% 40%, color-mix(in srgb, var(--c) 35%, transparent), transparent 60%); animation: hb-breathe 7s ease-in-out infinite alternate; }
+@keyframes hb-breathe { to { scale: 1.12; opacity: .75; } }
+.hb-tech { display: none; }
+@media (min-width: 1200px) {
+  .hb-tech { display: block; position: absolute; inset: 0; pointer-events: none; }
+  .hb-chip { position: absolute; }
+  .hb-chip span { display: block; padding: .6rem 1.2rem; border-radius: 16px; font-weight: 700; font-size: .9rem; background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); backdrop-filter: blur(8px); animation: hb-float 5s ease-in-out 2s infinite alternate; }
+  .hb-t0 { left: 8%; top: 24%; } .hb-t1 { right: 9%; top: 20%; } .hb-t2 { left: 13%; top: 46%; } .hb-t3 { right: 12%; top: 44%; }
+  .hb-t1 span { animation-delay: 2.6s; } .hb-t2 span { animation-delay: 3.2s; } .hb-t3 span { animation-delay: 3.8s; }
+}
+@keyframes hb-float { to { transform: translateY(9px) rotate(3deg); } }
+@media (max-width: 620px) { .hb-proof li { flex-direction: column; align-items: center; gap: 0; padding: 0 .8rem; } .hb-proof span { font-size: .72rem; } .hb-proof b { font-size: 1.25rem; } }
+@media (max-height: 760px) and (min-width: 900px) { .hb-proof { margin-top: .8rem; } }
+@media (prefers-reduced-motion: reduce) { .hb-glow, .hb-chip span, .hero .letter.grad, .hero .btn.primary::after { animation: none; } }
+
+/* banner motion: light running through the accent word and across the main button */
+.hero .letter.grad { background-size: 100% 300%; animation: hb-shimmer 2.8s ease-in-out infinite alternate; }
+@keyframes hb-shimmer { from { filter: hue-rotate(-18deg) brightness(1); } to { filter: hue-rotate(22deg) brightness(1.2); } }
+.hero .btn.primary { position: relative; overflow: hidden; }
+.hero .btn.primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, #ffffff73 50%, transparent 65%); translate: -120% 0; animation: hb-sweep 3.6s ease-in-out 2s infinite; }
+@keyframes hb-sweep { 0% { translate: -120% 0; } 35%, 100% { translate: 120% 0; } }
+
+/* home banner: showcase layout */
+.hx { position: relative; isolation: isolate; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; padding-top: 90px; overflow: clip; }
+.hx::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(circle at 78% 42%, color-mix(in srgb, var(--a) 26%, transparent), transparent 42%), radial-gradient(circle at 12% 80%, color-mix(in srgb, var(--c) 16%, transparent), transparent 40%); }
+.hx-grid { flex: 1; display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: 2rem; }
+.hx h1 { font-size: clamp(2.6rem, 5.4vw, 4.8rem); line-height: 1.04; letter-spacing: -.035em; margin: 1rem 0; }
+.hx-rotator { display: inline-block; position: relative; perspective: 600px; min-height: 1.12em; white-space: nowrap; } .hx-rotator > span { display: inline-block; padding-bottom: .08em; }
+.hx-copy .actions { justify-content: flex-start; } .hx-copy .hb-proof { justify-content: flex-start; } .hx-copy .hb-proof li:first-child { padding-left: 0; }
+.hx .btn:hover .hb-arrow { translate: 5px 0; }
+.hx-stage { position: relative; height: 470px; perspective: 1400px; }
+.hx-3d { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.hx-win { position: absolute; left: 0; top: 130px; width: 90%; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 40px 80px rgba(20,10,60,.35); }
+.hx-win a { display: block; } .hx-win img { display: block; width: 100%; height: auto; aspect-ratio: 15 / 7; object-fit: contain; background: #fff; }
+.hx-bar { display: flex; align-items: center; gap: 6px; padding: .55rem .8rem; background: #eef0f6; } .hx-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; } .hx-bar i:nth-child(2) { background: #febc2e; } .hx-bar i:nth-child(3) { background: #28c840; } .hx-bar em { margin-left: .8rem; font-style: normal; font-size: .72rem; color: #555b72; background: #fff; border-radius: 99px; padding: .1rem .9rem; }
+.hx-code { position: absolute; right: -6px; bottom: -6px; z-index: 9; display: grid; padding: 1rem 1.2rem; border-radius: 14px; background: #0b1020f0; color: #e5e7eb; font: .82rem/1.8 ui-monospace, Consolas, monospace; box-shadow: 0 24px 50px #0006; transform: translateZ(90px); } .hx-code b { color: #c4b5fd; } .hx-code em { font-style: normal; color: #86efac; }
+.hx-name { position: absolute; left: 0; bottom: 6px; z-index: 9; display: flex; align-items: center; gap: .6rem; padding: .7rem 1.1rem; border-radius: 99px; font-weight: 700; background: var(--bg); border: 1px solid var(--line); box-shadow: var(--shadow); transform: translateZ(70px); } .hx-name i { width: 9px; height: 9px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px #22c55e33; } .hx-name small { color: var(--muted); font-weight: 500; }
+.hx-marquee { overflow: hidden; border-block: 1px solid var(--line); padding: .9rem 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.hx-marquee > div { display: flex; width: max-content; animation: hx-run 30s linear infinite; } .hx-marquee span { padding: 0 2.2rem; font: 700 1.15rem var(--font-head), sans-serif; color: var(--muted); white-space: nowrap; }
+@keyframes hx-run { to { transform: translateX(-50%); } }
+@media (max-width: 900px) {
+  .hx { min-height: 0; padding-top: 100px; } .hx-grid { grid-template-columns: 1fr; text-align: center; }
+  .hx-copy .actions, .hx-copy .hb-proof { justify-content: center; } .hx-stage { height: 330px; width: 100%; max-width: 520px; margin-inline: auto; } .hx-win { top: 100px; width: 86%; }
+  .hx-code { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .hx-marquee > div { animation: none; } }
+.hx-stage { height: 520px; } .hx-code { bottom: -34px; right: -20px; } .hx-name { bottom: 26px; left: -10px; }
+.hx-copy .hb-proof li { padding: 0 1rem; white-space: nowrap; } .hx-copy .hb-proof li:first-child { padding-left: 0; }
+@media (max-width: 900px) { .hx-stage { height: 350px; } .hx-name { bottom: -4px; left: 0; } }
+@media (max-width: 620px) { .hx-copy .hb-proof li { white-space: normal; } .hx-copy .hb-proof li:first-child { padding-left: .8rem; } }

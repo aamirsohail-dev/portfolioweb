@@ -3,30 +3,40 @@ import { Gallery3D } from "@/components/Lazy3D";
 import { CoverSlide, Cubes, HeroDepth, TechDrum } from "@/components/fx";
 import { LaptopStory, PhoneStory, ShrinkStory } from "@/components/Stories";
 import { Magnetic, SplitTitle } from "@/components/HeroExtras";
+import { Enter, Proof, TechChips } from "@/components/HeroFx";
+import HeroShowcase from "@/components/HeroShowcase";
 import Journey from "@/components/Journey";
 import { HorizontalScroll, Reveal, ScrollText, Section3D } from "@/components/motion";
 import { Heading, ProjectCard } from "@/components/blocks";
 import { LabShowcase, Portal, ServiceWheel, StatsDeal } from "@/components/Scenes";
-import { profile, projects } from "@/lib/data";
+import { profile, projects, stats } from "@/lib/data";
+
+// "showcase": words beside a 3D project stack. "classic": centred words above the spinning ring.
+const HERO: "showcase" | "classic" = "showcase";
 
 export default function Home() {
   return (
     <>
-      <section className="hero">
-        <HeroDepth>
-          <Reveal>
-            <p className="pill">{profile.role} · {profile.location}</p>
-            <SplitTitle lead="Web products designed to" accent="perform" />
-            <p className="lead">Hi, I&apos;m {profile.name}. {profile.intro}</p>
-            <div className="actions">
-              <Magnetic><Link className="btn primary" href="/projects">View my work</Link></Magnetic>
-              <Magnetic><Link className="btn" href="/contact">Hire me</Link></Magnetic>
-            </div>
-          </Reveal>
-        </HeroDepth>
-        <Gallery3D />
-        <p className="hint">Drag to spin · click a screen to open it</p>
-      </section>
+      {HERO === "showcase" ? <HeroShowcase /> : (
+        <section className="hero">
+          <HeroDepth>
+              <Enter delay={0}><p className="pill hb-pill"><i />{profile.role} · {profile.location}</p></Enter>
+              <SplitTitle lead="Web products designed to" accent="perform" />
+              <Enter delay={0.9}><p className="lead">Hi, I&apos;m {profile.name}. {profile.intro}</p></Enter>
+              <Enter delay={1.15}>
+                <div className="actions">
+                <Magnetic><Link className="btn primary" href="/projects">View my work <span className="hb-arrow" aria-hidden="true">→</span></Link></Magnetic>
+                <Magnetic><Link className="btn" href="/contact">Hire me</Link></Magnetic>
+              </div>
+              </Enter>
+              <Proof items={stats.slice(0, 3)} />
+          </HeroDepth>
+          <div className="hb-glow" aria-hidden="true" />
+          <TechChips />
+          <Gallery3D />
+          <p className="hint">Drag to spin · click a screen to open it</p>
+        </section>
+      )}
 
       <TechDrum />
 
