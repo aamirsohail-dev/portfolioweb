@@ -1,13 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import Nav from "@/components/Nav";
-import Logo from "@/components/Logo";
+import Footer from "@/components/Footer";
 import { CursorGlow } from "@/components/HeroExtras";
 import Smooth from "@/components/Smooth";
 import "lenis/dist/lenis.css";
 import { MotionRoot } from "@/components/motion";
-import { profile, socials } from "@/lib/data";
 import "./globals.css";
 
 const body = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-body" });
@@ -31,14 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Nav />
           <CursorGlow />
           <main>{children}</main>
-          <footer className="wrap">
-            <div><Link href="/" className="logo"><Logo /></Link><p>{profile.role} · {profile.location}</p></div>
-            <div className="links">
-              <a href={`mailto:${profile.email}`}>Email</a>
-              {socials.map((s) => <a key={s.label} href={s.url} target="_blank" rel="noreferrer">{s.label}</a>)}
-            </div>
-            <p>© {new Date().getFullYear()} {profile.name}</p>
-          </footer>
+          <Footer />
         </MotionRoot>
       </body>
     </html>

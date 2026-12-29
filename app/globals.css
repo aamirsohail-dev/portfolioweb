@@ -461,3 +461,24 @@ a.screenwrap:hover .open, a.screenwrap:focus-visible .open { opacity: 1; transla
 .dm-term { margin: 0; min-height: 8.5rem; padding: 1.1rem 1.3rem; border-radius: 14px; background: #0b1020; color: #e5e7eb; font: .9rem/2 ui-monospace, Consolas, monospace; white-space: pre-wrap; } .dm-term span { display: block; opacity: 0; animation: dm-word .4s forwards; }
 @media (max-width: 620px) { .dm-compare { grid-template-columns: 1fr; } }
 .dm-why { margin: 2.5rem 0 1.2rem; font-size: 1.6rem; } .dm-page .grid { grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr)); gap: 1rem; } .dm-reason { padding: 1.3rem; } .dm-reason h3 { margin-bottom: .4rem; font-size: 1.1rem; } .dm-reason p { color: var(--muted); font-size: .92rem; margin: 0; }
+
+/* footer: a night horizon in both themes */
+footer.ft { display: block; position: relative; overflow: hidden; margin-top: 3rem; padding: 0 0 1.4rem; border: 0; color: #aab0c8; background: radial-gradient(ellipse at 50% -10%, #2b1d8f66, transparent 55%), #070914; }
+.ft-horizon { height: 90px; position: relative; overflow: hidden; }
+.ft-horizon i { position: absolute; left: 50%; top: 34px; width: 170vw; height: 170vw; translate: -50% 0; border-radius: 50%; border-top: 1px solid #c4b5fd; background: #070914; box-shadow: 0 -10px 50px 2px #8b5cf6aa, 0 -30px 90px #db277755, inset 0 14px 40px #6d5cff55; animation: ft-glow 5s ease-in-out infinite alternate; }
+@keyframes ft-glow { to { box-shadow: 0 -16px 70px 6px #6d5cffcc, 0 -40px 120px #db277788, inset 0 20px 50px #8b5cf677; } }
+.ft-grid { display: grid; grid-template-columns: 1.4fr .8fr 1.2fr 1.4fr; gap: 2.5rem; padding-block: 1rem 2.5rem; }
+.ft h4 { color: #fff; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; margin-bottom: 1rem; }
+.ft nav, .ft-grid > div:last-child { display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; }
+.ft nav a, .ft-grid > div:last-child > a, .ft-social a { font-size: .92rem; transition: color .2s, translate .2s; } .ft a:hover { color: #fff; } .ft nav a:hover { translate: 6px 0; }
+.ft .logo .brand, .ft .logo .brand > span, .ft .logo .brand b { color: #fff; } .ft .logo .brand small { color: #8b91ad; }
+.ft-about p { margin: 1rem 0; max-width: 30ch; }
+.ft-time { display: inline-flex; align-items: center; gap: .6rem; padding: .4rem .9rem; border-radius: 99px; font-size: .85rem; color: #e5e7eb; border: 1px solid #ffffff24; } .ft-time i { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 4px #22c55e33; }
+.ft-copy { display: flex; align-items: center; gap: .7rem; max-width: 100%; font: inherit; font-size: .88rem; color: #e5e7eb; background: #ffffff0d; border: 1px solid #ffffff24; border-radius: 12px; padding: .55rem .6rem .55rem .9rem; cursor: pointer; } .ft-copy span { overflow-wrap: anywhere; text-align: left; } .ft-copy b { flex: none; font-size: .75rem; padding: .2rem .7rem; border-radius: 8px; color: #fff; background: #6d5cff; }
+.ft-social { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: .5rem; }
+.ft-name { display: flex; justify-content: center; margin: 0; overflow: hidden; white-space: nowrap; perspective: 700px; font: 800 12.4vw/1 var(--font-head), sans-serif; letter-spacing: -.02em; user-select: none; }
+.ft-name span { display: inline-block; padding-bottom: .04em; transform-origin: 50% 100%; color: transparent; background: linear-gradient(180deg, #ffffffd9, #8b5cf640); -webkit-background-clip: text; background-clip: text; transition: filter .25s, translate .25s; } .ft-name span:hover { filter: drop-shadow(0 0 22px #a78bfa); translate: 0 -8px; }
+.ft-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; padding-top: 1.2rem; border-top: 1px solid #ffffff1a; font-size: .85rem; }
+.ft-bottom button { font: inherit; color: #fff; background: none; border: 1px solid #ffffff33; border-radius: 99px; padding: .4rem 1.1rem; cursor: pointer; transition: translate .2s, border-color .2s; } .ft-bottom button:hover { translate: 0 -4px; border-color: #a78bfa; }
+@media (max-width: 900px) { .ft-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } .ft-about, .ft-grid > div:last-child { grid-column: 1 / -1; } }
+@media (prefers-reduced-motion: reduce) { .ft-horizon i { animation: none; } }
