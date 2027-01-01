@@ -72,6 +72,7 @@ export const projects = [
   client("potolo", "Potolo", "E-commerce", 13, "https://potolo.com/", "One account for food, groceries, shopping and rides, with ordering from restaurants and local stores."),
   client("xoblack", "XOBLACK", "E-commerce", 14, "https://xoblack.com/", "Social marketplace for Black-owned businesses, events, creators, products and community."),
   client("eeb-cleaning", "EEB Cleaning Services", "Business", 15, "https://eebcleaningservices.com/", "Booking website for residential and commercial cleaning services in New York."),
+  client("nashville-locksmiths", "Nashville Locksmiths", "Business", 18, "https://nashville-locksmith-v2-test.alluresoftware.chatgpt.site/", "Website for a 24/7 locksmith service for homes, offices and vehicles in Nashville, Tennessee."),
   client("quickworx", "QuickworX", "SaaS", 16, "https://quickworx.io/", "All-in-one HR platform for management, organisation and payroll, with time, leave and shift tracking."),
   client("rankmetrics", "Rankmetrics", "Business", 17, "https://rankmetrics.ai/", "Website for Rank Metrics, a digital marketing and SEO brand."),
   client("smartshifts", "SmartShifts", "Business", 1, "https://smartshifts.co.uk/", "Website for an on-demand temp staffing platform serving employers, agencies and freelancers."),
