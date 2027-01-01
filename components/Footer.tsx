@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import Logo from "./Logo";
 import { profile, services, socials } from "@/lib/data";
 
-const pages = [["Home", "/"], ["About", "/about"], ["Services", "/services"], ["Projects", "/projects"], ["Lab", "/lab"], ["Contact", "/contact"]];
+const pages = [["Home", "/"], ["About", "/about"], ["Services", "/services"], ["Projects", "/projects"], ["Gallery", "/gallery"], ["Lab", "/lab"], ["Contact", "/contact"]];
 
 /** The time where I work, so clients abroad know when to expect a reply. */
 function LocalTime() {

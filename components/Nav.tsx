@@ -6,7 +6,7 @@ import { useState } from "react";
 import { motion, useScroll } from "motion/react";
 import { useTheme } from "./useTheme";
 
-const links = [["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/projects", "Projects"], ["/lab", "Lab"], ["/contact", "Contact"]];
+const links = [["/", "Home"], ["/about", "About"], ["/services", "Services"], ["/projects", "Projects"], ["/gallery", "Gallery"], ["/lab", "Lab"], ["/contact", "Contact"]];
 
 export default function Nav() {
   const path = usePathname();
